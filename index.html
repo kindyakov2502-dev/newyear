@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новогоднее приключение</title>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@300;600&family=Creepster&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* --- БАЗА --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #000; color: white; font-family: 'Montserrat', sans-serif; overflow: hidden; }
+        
+        /* Контейнер для слайдов */
+        .presentation-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        /* Каждый слайд */
+        section {
+            height: 100vh;
+            scroll-snap-align: start;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 40px 20px;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Общие стили для контента */
+        .content-box {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        h1, h2 { font-family: 'Marck Script', cursive; font-size: 4rem; margin-bottom: 20px; text-shadow: 0 0 15px rgba(255,255,255,0.5); }
+        p { font-size: 1.3rem; line-height: 1.6; margin-bottom: 20px; color: #ddd; }
+
+        /* --- ФОНЫ СЛАЙДОВ --- */
+        
+        /* 1. Заставка (Космос) */
+        #slide1 { background: radial-gradient(circle at center, #1a2a6c, #112240, #000); }
+        .stars { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 2s infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        /* 2. Мама (Теплый) */
+        #slide2 { background: linear-gradient(135deg, #2b1055 0%, #7597de 100%); }
+        .heart-bg { position: absolute; font-size: 2rem; opacity: 0.1; animation: floatUp 10s linear infinite; z-index: 1; }
+        @keyframes floatUp { 0% { transform: translateY(100vh) scale(0.5); opacity: 0; } 50% { opacity: 0.3; } 100% { transform: translateY(-10vh) scale(1.5); opacity: 0; } }
+
+        /* 3. Лиза (Мистика) */
+        #slide3 { background: radial-gradient(circle at top, #1a1a1a, #000); border-top: 5px solid #8b0000; }
+        .mist { position: absolute; bottom: 0; width: 100%; height: 50%; background: url('https://www.transparenttextures.com/patterns/cubes.png'); opacity: 0.1; animation: mistMove 20s linear infinite; }
+        @keyframes mistMove { from { background-position: 0 0; } to { background-position: 100% 100%; } }
+        h2.liza-title { font-family: 'Creepster', cursive; color: #cc0000; letter-spacing: 3px; }
+
+        /* 4. Наша семья (Уют) */
+        #slide4 { background: linear-gradient(120deg, #f6d365 0%, #fda085 100%); }
+        #slide4 .content-box { background: rgba(255, 255, 255, 0.85); color: #333; border-color: #fff; }
+        #slide4 h2 { color: #d65c7e; }
+        #slide4 p { color: #555; }
+
+        /* 5. Софа (Дружба) */
+        #slide5 { background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); }
+        #slide5 .content-box { background: rgba(255, 255, 255, 0.9); color: #333; }
+        #slide5 h2 { color: #0288d1; }
+
+        /* 6. Благодарность (Золото) */
+        #slide6 { background: linear-gradient(45deg, #b8860b, #ffd700, #b8860b); background-size: 200% 200%; animation: goldMove 5s ease infinite; }
+        @keyframes goldMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        #slide6 .content-box { background: rgba(0,0,0,0.7); border-color: #ffd700; }
+        #slide6 h2 { color: #ffd700; }
+
+        /* 7. Пожелания (Северное сияние) */
+        #slide7 { background: linear-gradient(to right, #00c6ff, #0072ff, #00c6ff); background-size: 200% 200%; animation: aurora 10s ease infinite; }
+        @keyframes aurora { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* 8. Сверхъестественное (Секрет) */
+        #slide8 { background: #000; }
+        #slide8 .content-box { border: 2px solid #8b0000; background: rgba(20,0,0,0.8); }
+        #slide8 h2 { font-family: 'Creepster', cursive; color: #cc0000; }
+
+        /* 9. Смех (Яркий) */
+        #slide9 { background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%); }
+        #slide9 .content-box { background: rgba(255, 255, 255, 0.8); color: #333; }
+        #slide9 h2 { color: #e91e63; }
+        #slide9 p { color: #444; }
+
+        /* 10. Финал (Салют) */
+        #slide10 { background: #000; }
+
+        /* --- КНОПКИ НАВИГАЦИИ --- */
+        .next-btn {
+            display: inline-block; padding: 15px 40px; background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #fff; color: #fff; text-decoration: none; font-size: 1.2rem;
+            border-radius: 50px; transition: all 0.4s ease; cursor: pointer; margin-top: 20px; z-index: 10;
+        }
+        .next-btn:hover { background: #fff; color: #000; transform: scale(1.05); }
+
+        /* --- АУДИО --- */
+        .audio-player { margin-top: 20px; background: rgba(0,0,0,0.5); padding: 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); }
+        audio { width: 100%; outline: none; }
+
+        /* --- СПЕЦИАЛЬНЫЕ ЭЛЕМЕНТЫ --- */
+        .quote { margin-top: 20px; padding: 15px; border-left: 4px solid #8b0000; background: rgba(139, 0, 0, 0.2); font-style: italic; color: #ccc; text-align: left; }
+
+        /* Холст для салюта */
+        canvas#fireworks { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+
+        @media (max-width: 768px) {
+            h1, h2 { font-size: 2.5rem; }
+            p { font-size: 1.1rem; }
+            .content-box { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="presentation-container">
+
+    <!-- СЛАЙД 1: Заставка -->
+    <section id="slide1">
+        <div class="stars" id="stars"></div>
+        <div class="content-box">
+            <h1>С Новым 2027 Годом!</h1>
+            <p>Для самых дорогих и любимых</p>
+            <a href="#slide2" class="next-btn">Начать путешествие ❯</a>
+        </div>
+    </section>
+
+    <!-- СЛАЙД 2: Мама -->
+    <section id="slide2">
+        <!-- Плавающие сердечки -->
+        <div class="heart-bg" style="left: 10%; animation-delay: 0s;">❤</div>
+        <div class="heart-bg" style="left: 30%; animation-delay: 2s;">❤</div>
+        <div class="heart-bg" style="left: 70%; animation-delay: 4s;">❤</div>
+        <div class="heart-bg" style="left: 90%; animation-delay: 1s;">❤</div>
+        
+        <div class="content-box">
+            <h2>Маме Наталье</h2>
+            <p>Мама, ты — самое дорогое, что у меня есть. Спасибо за твою заботу, тепло и поддержку. Я тебя очень сильно люблю!</p>
+            <div class="audio-player">
+                <p style="font-size: 0.9rem; color: #ffd700; margin-bottom: 10px;">▶ Привет от мамы:</p>
+                <audio controls><source src="mama_privet.mp3" type="audio/mpeg"></audio>
+            </div>
+            <a href="#slide3" class="next-btn">Дальше ❯</a>
+        </div>
+    </section>
+
+    <!-- СЛАЙД 3: Лиза -->
+    <section id="slide3">
+        <div class="mist"></div>
+        <div class="content-box">
+            <h2 class="liza-title">Сестре Лизе</h2>
+            <p>Лиза, ты мой пример для подражания. Спасибо за советы, шутки и поддержку. Я всегда могу на тебя положиться!</p>
+            <div class="quote">
+                «Семья — это главное. Винчестеры не сдаются!» <br><span style="font-size: 0.8rem; color: #666;">(Ты поймешь 😉)</span>
+            </div>
+            <div class="audio-player" style="border-color: #8b0000;">
+                <p style="font-size: 0.9rem; color: #cc0000; margin-bottom: 10px;">▶ Поздравление от Лизы:</p>
+                <audio controls><source src="liza_hg.mp3" type="audio/mpeg"></audio>
+            </div>
+            <a href="#slide4" class="next-btn">Дальше ❯</a>
+        </div>
+    </section>
+
+    <!-- СЛАЙД 4: Семья -->
+    <section id="slide4">
+        <div class="content-box">
+            <h2>Наша маленькая вселенная</h2>
+            <p>Мы живем втроем: я, мама и Лиза. И знаете что? Это самое лучшее, что могло со мной случиться. Вы — мой надежный тыл.</p>
+            <p style="font-size: 3rem; margin: 20px 0;">👩‍👧‍👦</p>
+            <a href="#slide5" class="next-btn">Дальше ❯</a>
+        </div>
+    </section>
+
+    <!-- СЛАЙД 5: Софа -->
+    <section id="slide5">
+        <div class="content-box">
+            <h2>Подруге Софе</h2>
+            <p>Лиза, я знаю, что у тебя есть прекрасная подруга — Софа. Передаю ей большой привет! Здорово, когда есть такие верные друзья.</p>
+            <p style="font-size: 3rem;">👯‍♀️</p>
+            <a href="#slide6" class="next-btn">Дальше ❯</a>
+        </div>
+    </section>
+
+    <!-- СЛАЙД 6: Благодарность -->
+    <section id="slide6">
+        <div class="content-box">
+            <h2>Спасибо Вам</h2>
+            <p>Спасибо за каждый день, за поддержку, за то, что вы у меня есть. За то, что учите меня быть добрым и смелым.</p>
+            <p style="font-size: 1.5rem;">✨</p>
+            <a href="#slide7" class="next-btn">Дальше ❯</a>
+        </div>
+    </section>
+
+    <!-- СЛАЙД 7: Пожелания -->
+    <section id="slide7">
+        <div class="content-box">
+            <h2>Мои пожелания</h2>
+            <p>Пусть в новом году у вас сбудется всё задуманное. Пусть будет много смеха, здоровья и радости. Я вас очень люблю!</p>
+            <p style="font-size: 3rem;">⭐</p>
+            <a href="#slide8" class="next-btn">Дальше ❯</a>
+        </div>
+    </section>
+
+    <!-- СЛАЙД 8: Секрет для Лизы -->
+    <section id="slide8">
+        <div class="content-box">
+            <h2>Секрет для Лизы</h2>
+            <p>Ты знаешь, я всегда рядом. Даже если на улице темно и страшно, помни: у нас всегда есть дробовик в багажнике и запас соли в кармане. (Шутка! Но ты поняла 😉)</p>
+            <p style="font-size: 2rem;">🚗💨</p>
+            <a href="#slide9" class="next-btn">Дальше ❯</a>
+        </div>
+    </section>
+
+    <!-- СЛАЙД 9: Смех -->
+    <section id="slide9">
+        <div class="content-box">
+            <h2>Давайте смеяться!</h2>
+            <p>Главное в жизни — это умение смеяться вместе. Спасибо за наши шутки и веселые моменты. Давайте сделаем этот год еще веселее!</p>
+            <p style="font-size: 3rem;">😂</p>
+            <a href="#slide10" class="next-btn">Финальный салют 🎆</a>
+        </div>
+    </section>
+
+    <!-- СЛАЙД 10: Финал -->
+    <section id="slide10">
+        <canvas id="fireworks"></canvas>
+        <div class="content-box" style="background: rgba(0,0,0,0.8); border-color: #fff;">
+            <h2>С Новым Годом!</h2>
+            <p>Пусть этот год принесет вам столько же радости, сколько я испытываю, когда мы вместе. Вы — моя семья, и я вас очень люблю.</p>
+            <a href="#slide1" class="next-btn">Вернуться в начало ↺</a>
+        </div>
+    </section>
+
+</div>
+
+<!-- СКРИПТЫ -->
+<script>
+    // --- 1. ЗВЕЗДЫ НА ПЕРВОМ СЛАЙДЕ ---
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 100; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.style.left = Math.random() * 100 + 'vw';
+        star.style.top = Math.random() * 100 + 'vh';
+        const size = Math.random() * 3 + 1;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.animationDuration = Math.random() * 3 + 2 + 's';
+        star.style.animationDelay = Math.random() * 5 + 's';
+        starsContainer.appendChild(star);
+    }
+
+    // --- 2. САЛЮТ НА ФИНАЛЬНОМ СЛАЙДЕ ---
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+    const colors = ['#ffd700', '#ff4b72', '#a1c4fd', '#ffffff', '#00ffcc', '#ff9a9e'];
+
+    class Particle {
+        constructor(x, y) {
+            this.x = x; this.y = y;
+            this.radius = Math.random() * 2 + 1;
+            this.color = colors[Math.floor(Math.random() * colors.length)];
+            this.vx = (Math.random() - 0.5) * 8;
+            this.vy = (Math.random() - 0.5) * 8;
+            this.life = 100;
+        }
+        update() {
+            this.x += this.vx; this.y += this.vy;
+            this.vy += 0.05; this.life -= 1;
+        }
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+        }
+    }
+
+    function createFirework() {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height * 0.5;
+        for (let i = 0; i < 50; i++) particles.push(new Particle(x, y));
+    }
+
+    function animate() {
+        requestAnimationFrame(animate);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, index) => {
+            p.update(); p.draw();
+            if (p.life <= 0) particles.splice(index, 1);
+        });
+    }
+
+    setInterval(createFirework, 800);
+    animate();
+
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+</script>
+</body>
+</html>
