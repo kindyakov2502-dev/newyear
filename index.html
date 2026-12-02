@@ -8,9 +8,7 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
-        /* ПЛАВНАЯ ПРОКРУТКА */
         html { scroll-behavior: smooth; }
-        
         body { background-color: #0a0e17; color: white; font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
         section { min-height: 100vh; display: flex; justify-content: center; align-items: center; position: relative; padding: 40px 20px; flex-direction: column; }
 
@@ -23,20 +21,34 @@
         h1 { font-family: 'Marck Script', cursive; font-size: 5rem; margin-bottom: 20px; background: linear-gradient(to right, #ffd700, #fff, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .hero-content p { font-size: 1.5rem; color: #a0c4ff; margin-bottom: 40px; }
         
-        /* СТИЛИ КНОПОК */
+        /* СУПЕР-ЯРКИЕ КНОПКИ */
         .btn { 
             display: inline-block; padding: 15px 40px; 
-            background: rgba(255, 255, 255, 0.15); 
-            border: 2px solid #ffd700; color: #ffd700; 
-            text-decoration: none; font-size: 1.2rem; 
+            background: #ffd700; /* Сплошной золотой фон */
+            border: 3px solid #fff; /* Белая обводка */
+            color: #112240; /* Темно-синий текст */
+            text-decoration: none; font-size: 1.3rem; 
             border-radius: 50px; transition: all 0.3s ease; 
-            cursor: pointer; box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
-            font-weight: 600;
+            cursor: pointer; font-weight: 600;
+            box-shadow: 0 6px 0 #b8860b, 0 10px 20px rgba(0,0,0,0.4); /* Объем и тень */
+            position: relative;
         }
         .btn:hover { 
-            background: #ffd700; color: #112240; 
-            transform: scale(1.05); box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+            background: #fff; color: #112240; 
+            transform: translateY(2px); 
+            box-shadow: 0 4px 0 #b8860b, 0 10px 20px rgba(0,0,0,0.5);
         }
+        .btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 #b8860b;
+        }
+
+        /* Кнопки для темных фонов (на всякий случай) */
+        .btn-dark {
+            background: #d65c7e; border-color: #fff; color: #fff;
+            box-shadow: 0 6px 0 #8b0000, 0 10px 20px rgba(0,0,0,0.4);
+        }
+        .btn-dark:hover { background: #ff4b72; color: #fff; box-shadow: 0 4px 0 #8b0000; }
 
         /* ОБЩИЕ КАРТОЧКИ */
         .content-box { background: rgba(255, 255, 255, 0.95); border-radius: 20px; padding: 40px; max-width: 800px; text-align: center; z-index: 10; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.3); color: #2c3e50; }
@@ -59,22 +71,20 @@
         #secret h2 { font-family: 'Creepster', cursive; color: #cc0000; font-size: 4rem; }
         #secret .quote { color: #cc0000; font-size: 1.5rem; font-style: italic; font-weight: bold; margin-bottom: 20px; }
 
-        /* КНОПКА, КОТОРАЯ УБЕГАЕТ (ПЛАВНО) */
+        /* КНОПКА, КОТОРАЯ УБЕГАЕТ */
         #runaway-container { position: relative; width: 100%; height: 150px; margin-top: 20px; display: flex; justify-content: center; align-items: center; }
-        #runaway-btn { 
-            position: absolute; 
-            transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1); /* Плавное движение */
-            z-index: 20;
-        }
+        #runaway-btn { position: absolute; transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1); z-index: 20; }
 
         /* САЛЮТ */
         canvas#fireworks { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
         #final { background: #000; }
         #final .content-box { background: rgba(0,0,0,0.8); border-color: #fff; color: white; }
         #final h2 { color: #fff; }
+        #final .btn { background: #fff; color: #000; box-shadow: 0 6px 0 #888; }
+        #final .btn:hover { background: #ffd700; color: #000; box-shadow: 0 4px 0 #888; }
 
         @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        @media (max-width: 768px) { h1 { font-size: 3rem; } h2 { font-size: 2.2rem; } p { font-size: 1.1rem; } }
+        @media (max-width: 768px) { h1 { font-size: 3rem; } h2 { font-size: 2.2rem; } p { font-size: 1.1rem; } .btn { padding: 12px 25px; font-size: 1.1rem; } }
     </style>
 </head>
 <body>
@@ -100,7 +110,7 @@
             <div style="margin-top: 20px; background: rgba(0,0,0,0.1); padding: 15px; border-radius: 10px;">
                 <audio controls style="width: 100%;"><source src="mama_privet.mp3" type="audio/mpeg"></audio>
             </div>
-            <a href="#liza" class="btn" style="margin-top: 20px; border-color: #d65c7e; color: #d65c7e; box-shadow: 0 4px 15px rgba(214, 92, 126, 0.3);">Дальше ❯</a>
+            <a href="#liza" class="btn btn-dark" style="margin-top: 20px;">Дальше ❯</a>
         </div>
     </section>
 
@@ -112,7 +122,7 @@
             <div style="margin-top: 20px; background: rgba(0,0,0,0.1); padding: 15px; border-radius: 10px;">
                 <audio controls style="width: 100%;"><source src="liza_hg.mp3" type="audio/mpeg"></audio>
             </div>
-            <a href="#sea" class="btn" style="margin-top: 20px; border-color: #cc0000; color: #cc0000; box-shadow: 0 4px 15px rgba(204, 0, 0, 0.3);">Дальше ❯</a>
+            <a href="#sea" class="btn btn-dark" style="margin-top: 20px;">Дальше ❯</a>
         </div>
     </section>
 
@@ -122,7 +132,7 @@
             <h2>Наше море</h2>
             <p>В 2026 мы ездили на море! Соленый ветер, шум волн и мы вместе. Это были незабываемые деньки.</p>
             <p style="font-size: 4rem;">🌊☀️</p>
-            <a href="#village" class="btn" style="border-color: #0072ff; color: #0072ff; box-shadow: 0 4px 15px rgba(0, 114, 255, 0.3);">Дальше ❯</a>
+            <a href="#village" class="btn">Дальше ❯</a>
         </div>
     </section>
 
@@ -132,7 +142,7 @@
             <h2>Деревня у Софы</h2>
             <p>Мы ездили в деревню к Софе! Свежий воздух, природа и отличная компания. Здорово, когда есть такие верные друзья.</p>
             <p style="font-size: 4rem;">🌳🚜</p>
-            <a href="#moscow" class="btn" style="border-color: #d65c7e; color: #d65c7e; box-shadow: 0 4px 15px rgba(214, 92, 126, 0.3);">Дальше ❯</a>
+            <a href="#moscow" class="btn">Дальше ❯</a>
         </div>
     </section>
 
@@ -142,9 +152,8 @@
             <h2>Борьба за Москву</h2>
             <p>Мы боролись за попытку поехать в Москву по сугробам! Было непросто, но весело. А теперь поймай кнопку, чтобы продолжить!</p>
             
-            <!-- КОНТЕЙНЕР ДЛЯ УБЕГАЮЩЕЙ КНОПКИ -->
             <div id="runaway-container" onmousemove="runAway(event)" ontouchmove="runAway(event)">
-                <button id="runaway-btn" class="btn" style="border-color: #fff; color: #fff; box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4);" onclick="window.location.href='#award'">Поймай меня! 🏃‍♂️</button>
+                <button id="runaway-btn" class="btn" onclick="window.location.href='#award'">Поймай меня! 🏃‍♂️</button>
             </div>
         </div>
     </section>
@@ -155,7 +164,7 @@
             <h2>Карта Доблести</h2>
             <p>Лизу наградили Картой доблести, и она поехала в Москву! Мы очень ей гордимся. Она у нас настоящий герой!</p>
             <p style="font-size: 4rem;">🏅🏙️</p>
-            <a href="#gta" class="btn" style="border-color: #b8860b; color: #b8860b; box-shadow: 0 4px 15px rgba(184, 134, 11, 0.3);">Дальше ❯</a>
+            <a href="#gta" class="btn">Дальше ❯</a>
         </div>
     </section>
 
@@ -165,7 +174,7 @@
             <h2>Ждали GTA 6</h2>
             <p>Мы всей семьей ждали GTA 6. Каждый день проверяли новости. И вот она вышла! (Или еще нет?)</p>
             <p style="font-size: 4rem;">🎮🚗</p>
-            <button id="gta-btn" class="btn" style="border-color: #fff; color: #fff; box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4);" onclick="clickGta()">Нажми 3 раза!</button>
+            <button id="gta-btn" class="btn btn-dark" onclick="clickGta()">Нажми 3 раза!</button>
         </div>
     </section>
 
@@ -175,11 +184,11 @@
             <h2>Просто были рядом</h2>
             <p>Мы ездили в деревню к Софе, и просто были рядом. Иногда самое главное в жизни — это просто находиться вместе с теми, кого ты любишь.</p>
             <p style="font-size: 4rem;">❤️👨‍👩‍👧</p>
-            <a href="#secret" class="btn" style="border-color: #8b0000; color: #8b0000; box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);">Секрет для охотников 👻</a>
+            <a href="#secret" class="btn btn-dark">Секрет для охотников 👻</a>
         </div>
     </section>
 
-    <!-- 10. СЕКРЕТ ДЛЯ ОХОТНИКОВ (С ГОЛОСОМ) -->
+    <!-- 10. СЕКРЕТ ДЛЯ ОХОТНИКОВ -->
     <section id="secret">
         <div class="content-box">
             <h2>Секрет для охотников</h2>
@@ -195,7 +204,7 @@
                 </audio>
             </div>
 
-            <a href="#final" class="btn" style="margin-top: 20px; border-color: #cc0000; color: #cc0000; box-shadow: 0 4px 15px rgba(204, 0, 0, 0.3);">Финальный салют 🎆</a>
+            <a href="#final" class="btn btn-dark" style="margin-top: 20px;">Финальный салют 🎆</a>
         </div>
     </section>
 
@@ -205,7 +214,7 @@
         <div class="content-box">
             <h2>С Новым Годом!</h2>
             <p>Пусть этот год принесет вам столько же радости, сколько я испытываю, когда мы вместе. Вы — моя семья, и я вас очень люблю.</p>
-            <a href="#hero" class="btn" style="border-color: #fff; color: #fff; box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4);">Вернуться в начало ↺</a>
+            <a href="#hero" class="btn">Вернуться в начало ↺</a>
         </div>
     </section>
 
@@ -228,45 +237,35 @@
             const container = document.getElementById('runaway-container');
             const containerRect = container.getBoundingClientRect();
             
-            // Получаем координаты курсора/пальца относительно контейнера
             let clientX = e.clientX || (e.touches && e.touches[0].clientX);
             let clientY = e.clientY || (e.touches && e.touches[0].clientY);
-            
-            if (!clientX) return; // Если не удалось получить координаты, выходим
+            if (!clientX) return;
 
             const x = clientX - containerRect.left;
             const y = clientY - containerRect.top;
 
-            // Получаем текущее положение кнопки
             const btnRect = btn.getBoundingClientRect();
             const btnX = btnRect.left - containerRect.left + btnRect.width / 2;
             const btnY = btnRect.top - containerRect.top + btnRect.height / 2;
 
-            // Вычисляем расстояние от курсора до кнопки
             const dist = Math.hypot(x - btnX, y - btnY);
 
-            // Если курсор близко (меньше 100 пикселей), кнопка плавно отодвигается
             if (dist < 100) {
-                const angle = Math.atan2(btnY - y, btnX - x); // Угол от курсора к кнопке
-                const force = (100 - dist) * 1.5; // Сила отталкивания
+                const angle = Math.atan2(btnY - y, btnX - x); 
+                const force = (100 - dist) * 1.5; 
                 
-                // Новые координаты (сдвиг от курсора)
                 let newX = btnX + Math.cos(angle) * force;
                 let newY = btnY + Math.sin(angle) * force;
 
-                // Ограничиваем, чтобы кнопка не улетела за пределы контейнера
-                newX = Math.max(50, Math.min(containerRect.width - 50, newX));
+                newX = Math.max(60, Math.min(containerRect.width - 60, newX));
                 newY = Math.max(30, Math.min(containerRect.height - 30, newY));
 
-                // Применяем смещение (плавно через CSS transition)
                 btn.style.left = `${newX - containerRect.width / 2}px`;
                 btn.style.top = `${newY - containerRect.height / 2}px`;
             }
         }
 
-        // СБРОС КНОПКИ ПРИ НАЖАТИИ (на всякий случай)
         document.getElementById('runaway-btn').addEventListener('click', function(e) {
-            // Если каким-то чудом нажали - переходим
             window.location.href = '#award';
         });
 
@@ -280,9 +279,9 @@
             if (gtaClicks === 3) {
                 btn.innerText = "Ура! Дальше ❯";
                 btn.onclick = function() { window.location.href='#together'; };
-                btn.style.borderColor = '#ffd700';
-                btn.style.color = '#ffd700';
-                btn.style.boxShadow = '0 4px 15px rgba(255, 215, 0, 0.6)';
+                btn.style.background = '#ffd700';
+                btn.style.color = '#112240';
+                btn.style.boxShadow = '0 6px 0 #b8860b, 0 10px 20px rgba(0,0,0,0.4)';
             }
         }
 
