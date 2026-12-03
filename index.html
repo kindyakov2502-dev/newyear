@@ -52,6 +52,16 @@
         .photo-frame-liza { border-color: #cc0000; }
         .photo-frame-sofa { border-color: #f6d365; }
 
+        /* --- ПОДСКАЗКА: ФОТО НЕ ЗАГРУЖЕНО --- */
+        .photo-missing {
+            padding: 30px 15px;
+            background: #fff0f0;
+            color: #8b0000;
+            font-size: 1rem;
+            line-height: 1.5;
+            border: 2px dashed #cc0000;
+        }
+
         /* --- СЛАЙДЫ ФОНЫ --- */
         #sea { background: linear-gradient(to bottom, #00c6ff, #0072ff); }
         #village { background: linear-gradient(120deg, #f6d365 0%, #fda085 100%); }
@@ -121,14 +131,19 @@
         </div>
     </section>
 
-    <!-- 3. ЛИЗА (Чистый аудио тег) -->
+    <!-- 3. ЛИЗА -->
     <section id="liza" style="background: radial-gradient(circle at top, #1a1a1a, #000000);">
         <div class="content-box">
             <h2 style="font-family: 'Creepster', cursive; color: #cc0000;">Сестре Лизе</h2>
-            <div class="photo-frame photo-frame-liza"><img src="liza_photo.jpg" alt="Лиза"></div>
+            <div class="photo-frame photo-frame-liza">
+                <img src="liza_photo.jpg" alt="Лиза"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="photo-missing" style="display:none;">
+                    📷 Добавь файл <b>liza_photo.jpg</b><br>на GitHub рядом с index.html
+                </div>
+            </div>
             <p>Лиза, ты мой пример для подражания. Спасибо за советы, шутки и поддержку. Я всегда могу на тебя положиться!</p>
             <div style="background: rgba(0,0,0,0.1); padding: 10px; border-radius: 10px; margin-bottom: 15px;">
-                <!-- ВЕРНУЛ СТАНДАРТНЫЙ ФОРМАТ -->
                 <audio controls style="width: 100%;">
                     <source src="liza_hg.mp3" type="audio/mpeg">
                 </audio>
@@ -245,7 +260,7 @@
         document.getElementById('prev-btn').disabled = (currentIndex === 0);
         document.getElementById('next-btn').disabled = (currentIndex === sections.length - 1);
 
-        // ВАЖНО: Останавливаем аудио, но НЕ сбрасываем его в ноль, чтобы не было глюков
+        // Останавливаем аудио, но НЕ сбрасываем в ноль, чтобы не было глюков
         document.querySelectorAll('audio').forEach(audio => {
             audio.pause();
         });
