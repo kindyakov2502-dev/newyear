@@ -7,7 +7,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@300;600&family=Creepster&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
         html { scroll-behavior: smooth; }
         body { background-color: #0a0e17; color: white; font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
         section { min-height: 100vh; display: flex; justify-content: center; align-items: center; position: relative; padding: 40px 20px; flex-direction: column; }
@@ -24,36 +23,31 @@
         /* СУПЕР-ЯРКИЕ КНОПКИ */
         .btn { 
             display: inline-block; padding: 15px 40px; 
-            background: #ffd700; /* Сплошной золотой фон */
-            border: 3px solid #fff; /* Белая обводка */
-            color: #112240; /* Темно-синий текст */
-            text-decoration: none; font-size: 1.3rem; 
-            border-radius: 50px; transition: all 0.3s ease; 
-            cursor: pointer; font-weight: 600;
-            box-shadow: 0 6px 0 #b8860b, 0 10px 20px rgba(0,0,0,0.4); /* Объем и тень */
+            background: #ffd700; border: 3px solid #fff; color: #112240; 
+            text-decoration: none; font-size: 1.3rem; border-radius: 50px; 
+            transition: all 0.3s ease; cursor: pointer; font-weight: 600;
+            box-shadow: 0 6px 0 #b8860b, 0 10px 20px rgba(0,0,0,0.4);
             position: relative;
         }
-        .btn:hover { 
-            background: #fff; color: #112240; 
-            transform: translateY(2px); 
-            box-shadow: 0 4px 0 #b8860b, 0 10px 20px rgba(0,0,0,0.5);
-        }
-        .btn:active {
-            transform: translateY(6px);
-            box-shadow: 0 0 0 #b8860b;
-        }
-
-        /* Кнопки для темных фонов (на всякий случай) */
-        .btn-dark {
-            background: #d65c7e; border-color: #fff; color: #fff;
-            box-shadow: 0 6px 0 #8b0000, 0 10px 20px rgba(0,0,0,0.4);
-        }
+        .btn:hover { background: #fff; color: #112240; transform: translateY(2px); box-shadow: 0 4px 0 #b8860b, 0 10px 20px rgba(0,0,0,0.5); }
+        .btn:active { transform: translateY(6px); box-shadow: 0 0 0 #b8860b; }
+        .btn-dark { background: #d65c7e; border-color: #fff; color: #fff; box-shadow: 0 6px 0 #8b0000, 0 10px 20px rgba(0,0,0,0.4); }
         .btn-dark:hover { background: #ff4b72; color: #fff; box-shadow: 0 4px 0 #8b0000; }
 
         /* ОБЩИЕ КАРТОЧКИ */
         .content-box { background: rgba(255, 255, 255, 0.95); border-radius: 20px; padding: 40px; max-width: 800px; text-align: center; z-index: 10; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.3); color: #2c3e50; }
         h2 { font-family: 'Marck Script', cursive; font-size: 3.5rem; color: #d65c7e; margin-bottom: 20px; }
         p { font-size: 1.3rem; line-height: 1.6; margin-bottom: 20px; font-weight: 500; }
+
+        /* РАМКИ ДЛЯ ФОТО */
+        .photo-frame {
+            margin: 20px auto; max-width: 350px; border-radius: 15px; overflow: hidden;
+            border: 5px solid #d65c7e; box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            background: #eee;
+        }
+        .photo-frame img { width: 100%; height: auto; display: block; }
+        .photo-frame-liza { border: 5px solid #cc0000; box-shadow: 0 10px 20px rgba(204, 0, 0, 0.4); }
+        .photo-frame-sofa { border: 5px solid #f6d365; box-shadow: 0 10px 20px rgba(246, 211, 101, 0.4); } /* Новая золотая рамка для Софы */
 
         /* СЛАЙДЫ */
         #sea { background: linear-gradient(to bottom, #00c6ff, #0072ff); }
@@ -103,10 +97,10 @@
     <section id="mama" style="background: linear-gradient(135deg, #2b1055 0%, #7597de 100%);">
         <div class="content-box">
             <h2>Маме Наталье</h2>
-            <p>Мама, ты — самое дорогое, что у меня есть. Спасибо за твою заботу, тепло и поддержку в каждом дне. Я тебя очень сильно люблю!</p>
-            <div style="margin: 20px auto; max-width: 300px; border-radius: 15px; overflow: hidden; border: 4px solid #d65c7e;">
-                <img src="family_photo.jpg" style="width: 100%; display: block;">
+            <div class="photo-frame">
+                <img src="mama_photo.jpg" alt="Фото мамы">
             </div>
+            <p>Мама, ты — самое дорогое, что у меня есть. Спасибо за твою заботу, тепло и поддержку в каждом дне. Я тебя очень сильно люблю!</p>
             <div style="margin-top: 20px; background: rgba(0,0,0,0.1); padding: 15px; border-radius: 10px;">
                 <audio controls style="width: 100%;"><source src="mama_privet.mp3" type="audio/mpeg"></audio>
             </div>
@@ -118,6 +112,9 @@
     <section id="liza" style="background: radial-gradient(circle at top, #1a1a1a, #000000);">
         <div class="content-box">
             <h2 style="font-family: 'Creepster', cursive; color: #cc0000;">Сестре Лизе</h2>
+            <div class="photo-frame photo-frame-liza">
+                <img src="liza_photo.jpg" alt="Фото Лизы">
+            </div>
             <p>Лиза, ты мой пример для подражания. Спасибо за советы, шутки и поддержку. Я всегда могу на тебя положиться!</p>
             <div style="margin-top: 20px; background: rgba(0,0,0,0.1); padding: 15px; border-radius: 10px;">
                 <audio controls style="width: 100%;"><source src="liza_hg.mp3" type="audio/mpeg"></audio>
@@ -136,22 +133,27 @@
         </div>
     </section>
 
-    <!-- 5. ДЕРЕВНЯ У СОФЫ -->
+    <!-- 5. ДЕРЕВНЯ У СОФЫ (С ФОТО) -->
     <section id="village">
         <div class="content-box">
             <h2>Деревня у Софы</h2>
+            
+            <!-- ФОТО ЛИЗЫ И СОФЫ -->
+            <div class="photo-frame photo-frame-sofa">
+                <img src="sofa_photo.jpg" alt="Лиза и Софа">
+            </div>
+
             <p>Мы ездили в деревню к Софе! Свежий воздух, природа и отличная компания. Здорово, когда есть такие верные друзья.</p>
             <p style="font-size: 4rem;">🌳🚜</p>
             <a href="#moscow" class="btn">Дальше ❯</a>
         </div>
     </section>
 
-    <!-- 6. МОСКВА И СУГРОБЫ (ИНТЕРАКТИВ 1) -->
+    <!-- 6. МОСКВА И СУГРОБЫ -->
     <section id="moscow">
         <div class="content-box" style="z-index: 10;">
             <h2>Борьба за Москву</h2>
             <p>Мы боролись за попытку поехать в Москву по сугробам! Было непросто, но весело. А теперь поймай кнопку, чтобы продолжить!</p>
-            
             <div id="runaway-container" onmousemove="runAway(event)" ontouchmove="runAway(event)">
                 <button id="runaway-btn" class="btn" onclick="window.location.href='#award'">Поймай меня! 🏃‍♂️</button>
             </div>
@@ -168,7 +170,7 @@
         </div>
     </section>
 
-    <!-- 8. GTA 6 (ИНТЕРАКТИВ 2) -->
+    <!-- 8. GTA 6 -->
     <section id="gta">
         <div class="content-box">
             <h2>Ждали GTA 6</h2>
@@ -192,18 +194,14 @@
     <section id="secret">
         <div class="content-box">
             <h2>Секрет для охотников</h2>
-            
             <p class="quote">«Семья — это главное. Винчестеры не сдаются. И вы — моя главная команда»</p>
-            
             <p>Мама, Лиза... Вы — моя главная команда. Даже если на улице темно и страшно, помните: у нас всегда есть дробовик в багажнике и запас соли в кармане. (Шутка! Но вы поняли 😉)</p>
-            
             <div style="margin-top: 20px; background: rgba(0,0,0,0.5); padding: 15px; border-radius: 10px; border: 1px solid #8b0000;">
                 <p style="font-size: 1rem; color: #cc0000; margin-bottom: 10px;">▶ Нажми, чтобы услышать:</p>
                 <audio controls style="width: 100%;">
                     <source src="supernatural_voice.mp3" type="audio/mpeg">
                 </audio>
             </div>
-
             <a href="#final" class="btn btn-dark" style="margin-top: 20px;">Финальный салют 🎆</a>
         </div>
     </section>
@@ -236,40 +234,29 @@
             const btn = document.getElementById('runaway-btn');
             const container = document.getElementById('runaway-container');
             const containerRect = container.getBoundingClientRect();
-            
             let clientX = e.clientX || (e.touches && e.touches[0].clientX);
             let clientY = e.clientY || (e.touches && e.touches[0].clientY);
             if (!clientX) return;
-
             const x = clientX - containerRect.left;
             const y = clientY - containerRect.top;
-
             const btnRect = btn.getBoundingClientRect();
             const btnX = btnRect.left - containerRect.left + btnRect.width / 2;
             const btnY = btnRect.top - containerRect.top + btnRect.height / 2;
-
             const dist = Math.hypot(x - btnX, y - btnY);
-
             if (dist < 100) {
                 const angle = Math.atan2(btnY - y, btnX - x); 
                 const force = (100 - dist) * 1.5; 
-                
                 let newX = btnX + Math.cos(angle) * force;
                 let newY = btnY + Math.sin(angle) * force;
-
                 newX = Math.max(60, Math.min(containerRect.width - 60, newX));
                 newY = Math.max(30, Math.min(containerRect.height - 30, newY));
-
                 btn.style.left = `${newX - containerRect.width / 2}px`;
                 btn.style.top = `${newY - containerRect.height / 2}px`;
             }
         }
+        document.getElementById('runaway-btn').addEventListener('click', function(e) { window.location.href = '#award'; });
 
-        document.getElementById('runaway-btn').addEventListener('click', function(e) {
-            window.location.href = '#award';
-        });
-
-        // КНОПКА GTA (3 КЛИКА)
+        // КНОПКА GTA
         let gtaClicks = 0;
         function clickGta() {
             gtaClicks++;
@@ -279,8 +266,7 @@
             if (gtaClicks === 3) {
                 btn.innerText = "Ура! Дальше ❯";
                 btn.onclick = function() { window.location.href='#together'; };
-                btn.style.background = '#ffd700';
-                btn.style.color = '#112240';
+                btn.style.background = '#ffd700'; btn.style.color = '#112240';
                 btn.style.boxShadow = '0 6px 0 #b8860b, 0 10px 20px rgba(0,0,0,0.4)';
             }
         }
