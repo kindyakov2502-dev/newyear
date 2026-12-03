@@ -13,20 +13,19 @@
         html, body { 
             height: 100%; 
             overflow: hidden; 
-            touch-action: none; /* Запрет свайпов на телефоне */
+            touch-action: none;
             background-color: #0a0e17; 
             color: white; 
             font-family: 'Montserrat', sans-serif; 
         }
         
-        /* Контейнер, который скрывает лишнее */
         .slides-wrapper { position: relative; width: 100%; height: 100%; overflow: hidden; }
 
         section { 
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             display: flex; justify-content: center; align-items: center; flex-direction: column;
             padding: 20px; opacity: 0; visibility: hidden; transition: opacity 0.8s ease-in-out, visibility 0.8s;
-            z-index: 1; overflow: hidden; /* Запрет скролла внутри слайда */
+            z-index: 1; overflow: hidden;
         }
         
         section.active { opacity: 1; visibility: visible; z-index: 10; }
@@ -53,7 +52,6 @@
         .btn:hover { background: #fff; color: #112240; transform: translateY(3px); box-shadow: 0 5px 0 #b8860b, 0 10px 20px rgba(0,0,0,0.6); }
         .btn:active { transform: translateY(8px); box-shadow: 0 0 0 #b8860b; }
         
-        /* Кнопки для темных фонов (мистика) */
         .btn-dark { background: #8b0000; border-color: #cc0000; color: #fff; box-shadow: 0 8px 0 #500000, 0 15px 25px rgba(0,0,0,0.5); }
         .btn-dark:hover { background: #cc0000; color: #fff; box-shadow: 0 5px 0 #500000, 0 10px 20px rgba(0,0,0,0.6); }
 
@@ -221,7 +219,8 @@
         <div class="content-box">
             <h2>Секрет для охотников</h2>
             <div class="impala-image">
-                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/3b/Supernatural_title_card.jpg/250px-Supernatural_title_card.jpg" alt="Импала и Винчестеры">
+                <!-- ЗДЕСЬ ТЕПЕРЬ ТВОЯ КАРТИНКА -->
+                <img src="impala.jpg" alt="Импала и Винчестеры">
             </div>
             <p class="quote">«Семья — это главное. Винчестеры не сдаются. И вы — моя главная команда»</p>
             <p>Мама, Лиза... Вы — моя главная команда. Даже если на улице темно и страшно, помните: у нас всегда есть дробовик в багажнике Импалы и запас соли в кармане. (Шутка! Но вы поняли 😉)</p>
@@ -245,13 +244,12 @@
 </div>
 
 <script>
-    // --- 1. ЖЕСТКАЯ БЛОКИРОВКА ПРОКРУТКИ (КОЛЕСИКОМ И СТРЕЛКАМИ) ---
+    // --- 1. ЖЕСТКАЯ БЛОКИРОВКА ПРОКРУТКИ ---
     window.addEventListener('wheel', function(e) {
         e.preventDefault();
     }, { passive: false });
 
     window.addEventListener('keydown', function(e) {
-        // Блокируем стрелки вверх/вниз, пробел, PageUp/PageDown
         if([32, 33, 34, 37, 38, 39, 40].indexOf(e.keyCode) > -1) {
             e.preventDefault();
         }
@@ -268,7 +266,6 @@
             nextSec.classList.add('active');
         }
 
-        // Останавливаем все аудио при переключении
         document.querySelectorAll('audio').forEach(audio => {
             audio.pause();
             audio.currentTime = 0;
