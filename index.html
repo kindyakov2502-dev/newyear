@@ -6,13 +6,12 @@
     <title>Наш 2026 год</title>
     <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@300;600&family=Creepster&display=swap" rel="stylesheet">
     <style>
-        /* --- БАЗА И ЗАПРЕТ ПРОКРУТКИ --- */
+        /* --- БАЗА --- */
         * { margin: 0; padding: 0; box-sizing: border-box; }
         
         html, body { 
             height: 100%; 
             overflow: hidden; 
-            touch-action: none;
             background-color: #0a0e17; 
             color: white; 
             font-family: 'Montserrat', sans-serif; 
@@ -20,10 +19,12 @@
         
         .slides-wrapper { position: relative; width: 100%; height: 100%; overflow: hidden; }
 
+        /* --- СЛАЙДЫ --- */
         section { 
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
             display: flex; justify-content: center; align-items: center; flex-direction: column;
-            padding: 20px; opacity: 0; visibility: hidden; transition: opacity 0.8s ease-in-out, visibility 0.8s;
+            padding: 20px; padding-bottom: 80px; /* Отступ для панели навигации */
+            opacity: 0; visibility: hidden; transition: opacity 0.8s ease-in-out, visibility 0.8s;
             z-index: 1; overflow: hidden;
         }
         
@@ -38,7 +39,7 @@
         h1 { font-family: 'Marck Script', cursive; font-size: 5rem; margin-bottom: 20px; background: linear-gradient(to right, #ffd700, #fff, #ffd700); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .hero-content p { font-size: 1.5rem; color: #a0c4ff; margin-bottom: 40px; }
         
-        /* --- СУПЕР-КНОПКИ --- */
+        /* --- КНОПКИ --- */
         .btn { 
             display: inline-block; padding: 15px 40px; 
             background: #ffd700; border: 3px solid #fff; color: #112240; 
@@ -75,13 +76,12 @@
         #together { background: #1a1a1a; border-top: 5px solid #8b0000; }
         #together .content-box { background: rgba(240, 240, 240, 0.95); }
         
-        /* --- СЕКРЕТ ДЛЯ ОХОТНИКОВ (С ИМПАЛОЙ) --- */
+        /* --- СЕКРЕТ ДЛЯ ОХОТНИКОВ --- */
         #secret { background: #000; }
         #secret .content-box { background: rgba(10, 10, 10, 0.95); border: 2px solid #8b0000; color: #ccc; box-shadow: 0 0 50px rgba(139, 0, 0, 0.3); }
         #secret h2 { font-family: 'Creepster', cursive; color: #cc0000; font-size: 3.5rem; letter-spacing: 2px; }
         #secret .quote { color: #cc0000; font-size: 1.4rem; font-style: italic; font-weight: bold; margin-bottom: 20px; }
         
-        /* Стили для картинки Импалы */
         .impala-image { margin: 20px auto; max-width: 500px; border: 3px solid #500000; border-radius: 10px; box-shadow: 0 0 20px rgba(139, 0, 0, 0.5); }
         .impala-image img { width: 100%; display: block; border-radius: 7px; }
 
@@ -95,6 +95,22 @@
         #final .content-box { background: rgba(0,0,0,0.9); border: 2px solid #fff; color: white; }
         #final h2 { color: #fff; }
 
+        /* --- НАВИГАЦИЯ ВНИЗУ (СТРЕЛОЧКИ) --- */
+        .nav-controls {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 20px; align-items: center; z-index: 1000;
+            background: rgba(0,0,0,0.7); padding: 10px 25px; border-radius: 50px;
+            backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .nav-btn {
+            background: transparent; border: none; color: #ffd700; font-size: 2rem; cursor: pointer;
+            transition: transform 0.2s, color 0.2s; padding: 0 10px;
+        }
+        .nav-btn:hover { color: #fff; transform: scale(1.2); }
+        .nav-btn:active { transform: scale(0.9); }
+        .nav-btn:disabled { color: #555; cursor: not-allowed; transform: none; }
+
         @media (max-width: 768px) { 
             h1 { font-size: 3rem; } 
             h2 { font-size: 2.2rem; } 
@@ -102,6 +118,8 @@
             .btn { padding: 12px 25px; font-size: 1rem; }
             .content-box { padding: 20px; }
             .photo-frame { max-width: 200px; }
+            .nav-controls { bottom: 10px; padding: 5px 15px; }
+            .nav-btn { font-size: 1.5rem; }
         }
     </style>
 </head>
@@ -115,14 +133,14 @@
         <div class="hero-content">
             <h1>Наш 2026 год</h1>
             <p>История одной дружной семьи</p>
-            <button class="btn" onclick="nextSlide('mama')">Начать путешествие ❯</button>
+            <button class="btn" onclick="nextSlide()">Начать путешествие ❯</button>
         </div>
     </section>
 
     <!-- 2. МАМА -->
     <section id="mama" style="background: linear-gradient(135deg, #2b1055 0%, #7597de 100%);">
         <div class="content-box">
-            <h2>Маме Наталье</h2>
+            <h2>Маме</h2>
             <div class="photo-frame">
                 <img src="mama_photo.jpg" alt="Мама и Лиза">
             </div>
@@ -130,7 +148,7 @@
             <div style="background: rgba(0,0,0,0.1); padding: 10px; border-radius: 10px; margin-bottom: 15px;">
                 <audio controls style="width: 100%;"><source src="mama_privet.mp3" type="audio/mpeg"></audio>
             </div>
-            <button class="btn btn-dark" onclick="nextSlide('liza')">Дальше ❯</button>
+            <button class="btn btn-dark" onclick="nextSlide()">Дальше ❯</button>
         </div>
     </section>
 
@@ -145,7 +163,7 @@
             <div style="background: rgba(0,0,0,0.1); padding: 10px; border-radius: 10px; margin-bottom: 15px;">
                 <audio controls style="width: 100%;"><source src="liza_hg.mp3" type="audio/mpeg"></audio>
             </div>
-            <button class="btn btn-dark" onclick="nextSlide('sea')">Дальше ❯</button>
+            <button class="btn btn-dark" onclick="nextSlide()">Дальше ❯</button>
         </div>
     </section>
 
@@ -155,30 +173,30 @@
             <h2>Наше море</h2>
             <p>В 2026 мы ездили на море! Соленый ветер, шум волн и мы вместе. Это были незабываемые деньки.</p>
             <p style="font-size: 4rem;">🌊☀️</p>
-            <button class="btn" onclick="nextSlide('village')">Дальше ❯</button>
+            <button class="btn" onclick="nextSlide()">Дальше ❯</button>
         </div>
     </section>
 
-    <!-- 5. ДЕРЕВНЯ У СОФЫ -->
+    <!-- 5. ХУТОР СОФЫ -->
     <section id="village">
         <div class="content-box">
-            <h2>Деревня у Софы</h2>
+            <h2>Хутор Софы</h2>
             <div class="photo-frame photo-frame-sofa">
                 <img src="sofa_photo.jpg" alt="Лиза и Софа">
             </div>
-            <p>Мы ездили в деревню к Софе! Свежий воздух, природа и отличная компания. Здорово, когда есть такие верные друзья.</p>
+            <p>Мы ездили на хутор к Софе! Свежий воздух, природа и отличная компания. Здорово, когда есть такие верные друзья.</p>
             <p style="font-size: 3rem;">🌳🚜</p>
-            <button class="btn" onclick="nextSlide('moscow')">Дальше ❯</button>
+            <button class="btn" onclick="nextSlide()">Дальше ❯</button>
         </div>
     </section>
 
-    <!-- 6. МОСКВА И СУГРОБЫ (ИНТЕРАКТИВ) -->
+    <!-- 6. МОСКВА И СУГРОБЫ -->
     <section id="moscow">
         <div class="content-box">
             <h2>Борьба за Москву</h2>
             <p>Мы боролись за попытку поехать в Москву по сугробам! Было непросто, но весело. А теперь поймай кнопку!</p>
             <div id="runaway-container" onmousemove="runAway(event)" ontouchmove="runAway(event)">
-                <button id="runaway-btn" class="btn" onclick="nextSlide('award')">Поймай меня! 🏃‍♂️</button>
+                <button id="runaway-btn" class="btn" onclick="nextSlide()">Поймай меня! 🏃‍♂️</button>
             </div>
         </div>
     </section>
@@ -189,11 +207,11 @@
             <h2>Карта Доблести</h2>
             <p>Лизу наградили Картой доблести, и она поехала в Москву! Мы очень ей гордимся. Она у нас настоящий герой!</p>
             <p style="font-size: 3rem;">🏅🏙️</p>
-            <button class="btn" onclick="nextSlide('gta')">Дальше ❯</button>
+            <button class="btn" onclick="nextSlide()">Дальше ❯</button>
         </div>
     </section>
 
-    <!-- 8. GTA 6 (ИНТЕРАКТИВ) -->
+    <!-- 8. GTA 6 -->
     <section id="gta">
         <div class="content-box">
             <h2>Ждали GTA 6</h2>
@@ -207,18 +225,17 @@
     <section id="together">
         <div class="content-box">
             <h2>Просто были рядом</h2>
-            <p>Мы ездили в деревню к Софе, и просто были рядом. Иногда самое главное в жизни — это просто находиться вместе с теми, кого ты любишь.</p>
+            <p>Мы ездили на хутор к Софе, и просто были рядом. Иногда самое главное в жизни — это просто находиться вместе с теми, кого ты любишь.</p>
             <p style="font-size: 3rem;">❤️👨‍👩‍👧</p>
-            <button class="btn btn-dark" onclick="nextSlide('secret')">Секрет для охотников 👻</button>
+            <button class="btn btn-dark" onclick="nextSlide()">Секрет для охотников 👻</button>
         </div>
     </section>
 
-    <!-- 10. СЕКРЕТ ДЛЯ ОХОТНИКОВ (ИМПАЛА) -->
+    <!-- 10. СЕКРЕТ ДЛЯ ОХОТНИКОВ -->
     <section id="secret">
         <div class="content-box">
             <h2>Секрет для охотников</h2>
             <div class="impala-image">
-                <!-- ЗДЕСЬ ТВОЯ КАРТИНКА -->
                 <img src="impala.jpg" alt="Импала и Винчестеры">
             </div>
             <p class="quote">«Семья — это главное. Винчестеры не сдаются. И вы — моя главная команда»</p>
@@ -226,7 +243,7 @@
             <div style="margin-top: 15px; background: rgba(139, 0, 0, 0.2); padding: 10px; border-radius: 10px; border: 1px solid #8b0000;">
                 <audio controls style="width: 100%;"><source src="supernatural_voice.mp3" type="audio/mpeg"></audio>
             </div>
-            <button class="btn btn-dark" onclick="nextSlide('final')">Финальный салют 🎆</button>
+            <button class="btn btn-dark" onclick="nextSlide()">Финальный салют 🎆</button>
         </div>
     </section>
 
@@ -236,14 +253,66 @@
         <div class="content-box">
             <h2>С Новым Годом!</h2>
             <p>Пусть этот год принесет вам столько же радости, сколько я испытываю, когда мы вместе. Вы — моя семья, и я вас очень люблю.</p>
-            <button class="btn" onclick="nextSlide('hero')">Вернуться в начало ↺</button>
+            <button class="btn" onclick="nextSlide()">Вернуться в начало ↺</button>
         </div>
     </section>
 
 </div>
 
+<!-- ПАНЕЛЬ НАВИГАЦИИ ВНИЗУ -->
+<div class="nav-controls">
+    <button class="nav-btn" id="prev-btn" onclick="prevSlide()">❮</button>
+    <span style="color: #fff; font-size: 1rem; font-weight: 600; min-width: 80px; text-align: center;" id="slide-counter">1 / 11</span>
+    <button class="nav-btn" id="next-btn" onclick="nextSlide()">❯</button>
+</div>
+
 <script>
-    // --- 1. ЖЕСТКАЯ БЛОКИРОВКА ПРОКРУТКИ ---
+    // --- ЛОГИКА ПЕРЕКЛЮЧЕНИЯ СЛАЙДОВ ---
+    const sections = document.querySelectorAll('section');
+    let currentIndex = 0;
+
+    function updateUI() {
+        // Показываем нужный слайд
+        sections.forEach((sec, index) => {
+            if (index === currentIndex) {
+                sec.classList.add('active');
+            } else {
+                sec.classList.remove('active');
+            }
+        });
+
+        // Обновляем счетчик
+        document.getElementById('slide-counter').innerText = `${currentIndex + 1} / ${sections.length}`;
+
+        // Блокируем кнопки на краях
+        document.getElementById('prev-btn').disabled = (currentIndex === 0);
+        document.getElementById('next-btn').disabled = (currentIndex === sections.length - 1);
+
+        // Останавливаем все аудио при переключении
+        document.querySelectorAll('audio').forEach(audio => {
+            audio.pause();
+            audio.currentTime = 0;
+        });
+    }
+
+    function nextSlide() {
+        if (currentIndex < sections.length - 1) {
+            currentIndex++;
+            updateUI();
+        }
+    }
+
+    function prevSlide() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateUI();
+        }
+    }
+
+    // Инициализация при загрузке
+    updateUI();
+
+    // --- БЛОКИРОВКА СЛУЧАЙНОГО СКРОЛЛА ---
     window.addEventListener('wheel', function(e) {
         e.preventDefault();
     }, { passive: false });
@@ -251,27 +320,12 @@
     window.addEventListener('keydown', function(e) {
         if([32, 33, 34, 37, 38, 39, 40].indexOf(e.keyCode) > -1) {
             e.preventDefault();
+            if (e.keyCode === 39 || e.keyCode === 40) nextSlide(); // Стрелка вправо/вниз
+            if (e.keyCode === 37 || e.keyCode === 38) prevSlide(); // Стрелка влево/вверх
         }
     }, false);
 
-    // --- 2. ЛОГИКА ПЕРЕКЛЮЧЕНИЯ СЛАЙДОВ ---
-    function nextSlide(nextId) {
-        document.querySelectorAll('section').forEach(sec => {
-            sec.classList.remove('active');
-        });
-        
-        const nextSec = document.getElementById(nextId);
-        if (nextSec) {
-            nextSec.classList.add('active');
-        }
-
-        document.querySelectorAll('audio').forEach(audio => {
-            audio.pause();
-            audio.currentTime = 0;
-        });
-    }
-
-    // --- 3. СНЕГ ---
+    // --- СНЕГ ---
     const snowContainer = document.getElementById('snow');
     if (snowContainer) {
         for (let i = 0; i < 60; i++) {
@@ -285,7 +339,7 @@
         }
     }
 
-    // --- 4. ПЛАВНО УБЕГАЮЩАЯ КНОПКА ---
+    // --- УБЕГАЮЩАЯ КНОПКА ---
     function runAway(e) {
         const btn = document.getElementById('runaway-btn');
         const container = document.getElementById('runaway-container');
@@ -320,7 +374,7 @@
         }
     }
 
-    // --- 5. КНОПКА GTA (3 КЛИКА) ---
+    // --- КНОПКА GTA ---
     let gtaClicks = 0;
     function clickGta() {
         gtaClicks++;
@@ -329,13 +383,13 @@
         if (gtaClicks === 2) btn.innerText = "И последний! (1)";
         if (gtaClicks === 3) {
             btn.innerText = "Ура! Дальше ❯";
-            btn.onclick = function() { nextSlide('together'); };
+            btn.onclick = function() { nextSlide(); };
             btn.style.background = '#ffd700'; btn.style.color = '#112240';
             btn.style.boxShadow = '0 8px 0 #b8860b, 0 15px 25px rgba(0,0,0,0.5)';
         }
     }
 
-    // --- 6. САЛЮТ ---
+    // --- САЛЮТ ---
     const canvas = document.getElementById('fireworks');
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth; canvas.height = window.innerHeight;
